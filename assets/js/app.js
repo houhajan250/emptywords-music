@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  var CATEGORY_ORDER = ["putování", "hravá", "Moody", "instrumentální"];
+  var CATEGORY_ORDER = ["hravá", "putování", "Moody", "instrumentální"];
   var CATEGORY_LABEL = {
     "putování": "Borrowed Voices",
     "hravá": "Playful",

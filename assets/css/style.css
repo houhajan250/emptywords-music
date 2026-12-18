@@ -97,8 +97,8 @@ a { color: var(--amber); }
   border: 1px solid var(--line);
   color: var(--muted);
   font-family: var(--sans);
-  font-size: 0.85rem;
-  padding: 7px 14px;
+  font-size: 0.74rem;
+  padding: 4px 10px;
   border-radius: 100px;
   cursor: pointer;
 }
@@ -340,7 +340,7 @@ a { color: var(--amber); }
   .wrap { padding: 0 16px; }
   .site-header .wrap { gap: 12px; }
   .cat-nav { gap: 6px; }
-  .cat-pill { padding: 6px 11px; font-size: 0.8rem; }
+  .cat-pill { padding: 3px 9px; font-size: 0.7rem; }
   .song-cover { width: 44px; height: 44px; }
   .song-row-main { flex-wrap: wrap; }
   .song-row-takes { width: 100%; padding-left: 60px; }
