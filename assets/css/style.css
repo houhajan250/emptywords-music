@@ -119,14 +119,6 @@ a { color: var(--amber); }
   padding-top: 56px;
   padding-bottom: 40px;
 }
-.intro h1 {
-  font-family: var(--serif);
-  font-weight: 500;
-  font-size: clamp(1.8rem, 4vw, 2.6rem);
-  line-height: 1.2;
-  margin: 0 0 18px;
-  color: #F6F2E8;
-}
 .intro p {
   color: #C7C3B6;
   font-size: 1.02rem;
