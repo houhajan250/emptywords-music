@@ -117,13 +117,14 @@ a { color: var(--amber); }
 .intro {
   max-width: var(--content-w);
   padding-top: 56px;
-  padding-bottom: 40px;
+  padding-bottom: 12px;
 }
 .intro p {
   color: #C7C3B6;
   font-size: 1.02rem;
   max-width: 62ch;
 }
+.nowrap { white-space: nowrap; }
 /* ---------------------------------------------------------
    Section / category groups
 --------------------------------------------------------- */
@@ -132,7 +133,7 @@ a { color: var(--amber); }
   padding-bottom: 12px;
   border-top: 1px solid var(--line);
 }
-.category-section:first-child { border-top: none; }
+.category-section:first-child { border-top: none; padding-top: 8px; }
 
 .category-head {
   display: flex;
