@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>emptywords — hudba z večerů s AI</title>
+<meta name="description" content="Sbírka písniček emptywords, vytvořených s umělou inteligencí Suno — příběhy, humor i tiché nálady.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <div class="wordmark">emptywords</div>
+    <nav class="cat-nav" id="catNav" aria-label="Kategorie">
+      <button class="cat-pill is-active" data-cat="all">Vše</button>
+      <button class="cat-pill" data-cat="putování">Putování</button>
+      <button class="cat-pill" data-cat="hravá">Hravá</button>
+      <button class="cat-pill" data-cat="Moody">Moody</button>
+      <button class="cat-pill" data-cat="instrumentální">Instrumentální</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="intro">
+    <h1>Písničky, co vznikají po večerech.</h1>
+    <p>Tohle je moje sbírka skladeb, které skládám s umělou inteligencí Suno — ve volném čase, bez velkého plánu. Někdy je to příběh vyprávěný oblázkem nebo čtyřlístkem, někdy vtip o chytré lednici, někdy jen nálada beze slov. Klikni na cokoliv a pusť si to.</p>
+  </section>
+
+  <div id="sections"></div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Vytvořeno s <a href="https://suno.com" target="_blank" rel="noopener">Suno</a>. Hostováno na GitHub Pages.</p>
+  </div>
+</footer>
+
+<div class="dock" id="dock" hidden>
+  <img class="dock-cover" id="dockCover" src="" alt="">
+  <div class="dock-meta">
+    <div class="dock-title" id="dockTitle"></div>
+    <div class="dock-genre" id="dockGenre"></div>
+  </div>
+  <audio id="dockAudio" controls preload="none"></audio>
+  <div class="dock-takes" id="dockTakes" hidden></div>
+</div>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,213 @@
+(function () {
+  "use strict";
+
+  var CATEGORY_ORDER = ["putování", "hravá", "Moody", "instrumentální"];
+  var CATEGORY_LABEL = {
+    "putování": "Putování",
+    "hravá": "Hravá",
+    "Moody": "Moody",
+    "instrumentální": "Instrumentální"
+  };
+  var CATEGORY_ICON = {
+    "putování": '<svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 18c3-4 4-10 7-12s6 2 7 6 4 4 4 8" stroke-dasharray="1 4.2" stroke-linecap="round"/></svg>',
+    "hravá": '<svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3v6M12 15v6M3 12h6M15 12h6M6 6l4 4M18 18l-4-4M18 6l-4 4M6 18l4-4" stroke-linecap="round"/></svg>',
+    "Moody": '<svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M16 4a8 8 0 1 0 0 16 7 7 0 0 1 0-16Z" stroke-linejoin="round"/></svg>',
+    "instrumentální": '<svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 12h2l2-6 3 15 3-19 3 13 2-3h5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+  };
+
+  var songsBySlug = {};
+  var activeCategory = "all";
+  var currentSlug = null;
+  var currentPanel = null;
+
+  var dock = document.getElementById("dock");
+  var dockAudio = document.getElementById("dockAudio");
+  var dockCover = document.getElementById("dockCover");
+  var dockTitle = document.getElementById("dockTitle");
+  var dockGenre = document.getElementById("dockGenre");
+  var dockTakes = document.getElementById("dockTakes");
+
+  function takeLabel(song, groupPrimarySlug) {
+    if (song.slug === groupPrimarySlug) return "Hlavní verze";
+    var m = song.slug.match(/-(\d+)$/);
+    return m ? ("Verze " + m[1]) : "Jiná verze";
+  }
+
+  function groupFor(song) {
+    if (song.alternateTakes && song.alternateTakes.length) {
+      return [song.slug].concat(song.alternateTakes);
+    }
+    if (song.alternateOf) {
+      var primary = songsBySlug[song.alternateOf];
+      return [primary.slug].concat(primary.alternateTakes || []);
+    }
+    return null;
+  }
+
+  function playSong(slug) {
+    var song = songsBySlug[slug];
+    if (!song) return;
+    currentSlug = slug;
+    dock.hidden = false;
+    dockCover.src = song.cover;
+    dockCover.alt = song.title;
+    dockTitle.textContent = song.title;
+    dockGenre.textContent = song.genre || "";
+    dockAudio.src = song.audio;
+    dockAudio.play().catch(function () {});
+
+    var group = groupFor(song);
+    if (group && group.length > 1) {
+      dockTakes.hidden = false;
+      dockTakes.innerHTML = "";
+      group.forEach(function (gSlug) {
+        var gSong = songsBySlug[gSlug];
+        var btn = document.createElement("button");
+        btn.className = "take-btn" + (gSlug === slug ? " is-current" : "");
+        btn.textContent = takeLabel(gSong, group[0]);
+        btn.addEventListener("click", function () { playSong(gSlug); });
+        dockTakes.appendChild(btn);
+      });
+    } else {
+      dockTakes.hidden = true;
+      dockTakes.innerHTML = "";
+    }
+
+    updatePlayingHighlight();
+  }
+
+  function updatePlayingHighlight() {
+    document.querySelectorAll(".song-row").forEach(function (row) {
+      row.querySelector(".song-row-main").classList.toggle(
+        "song-playing",
+        row.dataset.slug === currentSlug
+      );
+    });
+  }
+
+  function closePanel(panel) {
+    panel.classList.remove("is-open");
+  }
+
+  function toggleRow(song, panel) {
+    var wasOpen = panel.classList.contains("is-open");
+    if (currentPanel && currentPanel !== panel) closePanel(currentPanel);
+    if (wasOpen) {
+      closePanel(panel);
+      currentPanel = null;
+    } else {
+      panel.classList.add("is-open");
+      currentPanel = panel;
+      playSong(song.slug);
+    }
+  }
+
+  function buildRow(song) {
+    var row = document.createElement("div");
+    row.className = "song-row";
+    row.dataset.slug = song.slug;
+
+    var main = document.createElement("button");
+    main.className = "song-row-main";
+    main.setAttribute("aria-expanded", "false");
+
+    var cover = document.createElement("img");
+    cover.className = "song-cover";
+    cover.src = song.cover;
+    cover.alt = "";
+    cover.loading = "lazy";
+
+    var info = document.createElement("div");
+    info.className = "song-info";
+    var title = document.createElement("div");
+    title.className = "song-title";
+    title.textContent = song.title;
+    var genre = document.createElement("div");
+    genre.className = "song-genre";
+    genre.textContent = song.genre || "";
+    info.appendChild(title);
+    info.appendChild(genre);
+
+    var duration = document.createElement("div");
+    duration.className = "song-duration";
+    duration.textContent = song.duration || "";
+
+    main.appendChild(cover);
+    main.appendChild(info);
+    main.appendChild(duration);
+
+    var panel = document.createElement("div");
+    panel.className = "song-panel";
+    var lyrics = document.createElement("div");
+    if (song.lyrics) {
+      lyrics.className = "song-lyrics";
+      lyrics.textContent = song.lyrics;
+    } else {
+      lyrics.className = "song-lyrics is-empty";
+      lyrics.textContent = "Instrumentální skladba, beze slov.";
+    }
+    panel.appendChild(lyrics);
+
+    main.addEventListener("click", function () {
+      var expanding = !panel.classList.contains("is-open");
+      toggleRow(song, panel);
+      main.setAttribute("aria-expanded", expanding ? "true" : "false");
+    });
+
+    row.appendChild(main);
+    row.appendChild(panel);
+    return row;
+  }
+
+  function render(songs) {
+    var container = document.getElementById("sections");
+    container.innerHTML = "";
+
+    CATEGORY_ORDER.forEach(function (cat) {
+      if (activeCategory !== "all" && activeCategory !== cat) return;
+      var items = songs.filter(function (s) {
+        return s.category === cat && !s.alternateOf;
+      });
+      if (!items.length) return;
+
+      var section = document.createElement("section");
+      section.className = "category-section";
+
+      var head = document.createElement("div");
+      head.className = "category-head";
+      head.innerHTML = (CATEGORY_ICON[cat] || "") +
+        "<h2>" + CATEGORY_LABEL[cat] + "</h2>" +
+        '<span class="count">' + items.length + "</span>";
+      section.appendChild(head);
+
+      items.forEach(function (song) {
+        section.appendChild(buildRow(song));
+      });
+
+      container.appendChild(section);
+    });
+  }
+
+  function wireNav(songs) {
+    var nav = document.getElementById("catNav");
+    nav.addEventListener("click", function (e) {
+      var btn = e.target.closest(".cat-pill");
+      if (!btn) return;
+      activeCategory = btn.dataset.cat;
+      nav.querySelectorAll(".cat-pill").forEach(function (b) {
+        b.classList.toggle("is-active", b === btn);
+      });
+      currentPanel = null;
+      render(songs);
+      updatePlayingHighlight();
+    });
+  }
+
+  fetch("data/songs.json")
+    .then(function (r) { return r.json(); })
+    .then(function (songs) {
+      songs.forEach(function (s) { songsBySlug[s.slug] = s; });
+      wireNav(songs);
+      render(songs);
+    });
+})();
