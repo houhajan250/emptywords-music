@@ -232,7 +232,7 @@
     });
   }
 
-  fetch("data/songs.json")
+  fetch("data/songs.json", { cache: "no-store" })
     .then(function (r) { return r.json(); })
     .then(function (songs) {
       songs.forEach(function (s) { songsBySlug[s.slug] = s; });
