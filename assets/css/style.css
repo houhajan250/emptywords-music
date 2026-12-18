@@ -6,11 +6,11 @@
   --ink-2:      #1A2340;
   --ink-3:      #222C4C;
   --paper:      #EFE9DC;
-  --paper-ink:  #2B2621;
+  --paper-ink:  #201B15;
   --amber:      #E3A23B;
   --amber-dim:  #8a6a33;
-  --muted:      #8D96AE;
-  --muted-2:    #5C6584;
+  --muted:      #9AA3C0;
+  --muted-2:    #7781A0;
   --line:       #2B3558;
 
   --serif: "Fraunces", Georgia, serif;
@@ -67,22 +67,24 @@ a { color: var(--amber); }
   flex-wrap: wrap;
 }
 .wordmark {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
+  line-height: 1.15;
+}
+.wordmark-title {
+  display: block;
   font-family: var(--serif);
   font-weight: 600;
   font-size: 1.3rem;
   letter-spacing: 0.01em;
   color: #F3EFE4;
-  line-height: 1.15;
 }
 .wordmark-by {
+  display: block;
+  margin-top: 3px;
   font-family: var(--sans);
   font-weight: 400;
   font-size: 0.72rem;
   letter-spacing: 0.02em;
-  color: var(--muted);
+  color: var(--muted-2);
 }
 
 .cat-nav {
@@ -238,7 +240,8 @@ a { color: var(--amber); }
   border-radius: 6px;
   padding: 22px 26px;
   font-family: var(--serif);
-  font-size: 0.97rem;
+  font-weight: 450;
+  font-size: 1rem;
   line-height: 1.75;
   white-space: pre-line;
   max-width: 56ch;
