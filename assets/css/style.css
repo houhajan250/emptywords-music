@@ -339,12 +339,6 @@ a { color: var(--amber); }
   color: var(--muted);
   margin: 0 0 14px;
 }
-.footer-quote span {
-  font-family: var(--sans);
-  font-style: normal;
-  font-size: 0.8rem;
-  color: var(--muted-2);
-}
 
 /* ---------------------------------------------------------
    Responsive
