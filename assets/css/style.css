@@ -67,11 +67,22 @@ a { color: var(--amber); }
   flex-wrap: wrap;
 }
 .wordmark {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
   font-family: var(--serif);
   font-weight: 600;
   font-size: 1.3rem;
   letter-spacing: 0.01em;
   color: #F3EFE4;
+  line-height: 1.15;
+}
+.wordmark-by {
+  font-family: var(--sans);
+  font-weight: 400;
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+  color: var(--muted);
 }
 
 .cat-nav {

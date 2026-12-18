@@ -3,10 +3,10 @@
 
   var CATEGORY_ORDER = ["putování", "hravá", "Moody", "instrumentální"];
   var CATEGORY_LABEL = {
-    "putování": "Putování",
-    "hravá": "Hravá",
+    "putování": "Wanderings",
+    "hravá": "Playful",
     "Moody": "Moody",
-    "instrumentální": "Instrumentální"
+    "instrumentální": "Instrumental"
   };
   var CATEGORY_ICON = {
     "putování": '<svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 18c3-4 4-10 7-12s6 2 7 6 4 4 4 8" stroke-dasharray="1 4.2" stroke-linecap="round"/></svg>',
@@ -28,9 +28,9 @@
   var dockTakes = document.getElementById("dockTakes");
 
   function takeLabel(song, groupPrimarySlug) {
-    if (song.slug === groupPrimarySlug) return "Hlavní verze";
+    if (song.slug === groupPrimarySlug) return "Main take";
     var m = song.slug.match(/-(\d+)$/);
-    return m ? ("Verze " + m[1]) : "Jiná verze";
+    return m ? ("Take " + m[1]) : "Alt take";
   }
 
   function groupFor(song) {
@@ -144,7 +144,7 @@
       lyrics.textContent = song.lyrics;
     } else {
       lyrics.className = "song-lyrics is-empty";
-      lyrics.textContent = "Instrumentální skladba, beze slov.";
+      lyrics.textContent = "Instrumental track, no words.";
     }
     panel.appendChild(lyrics);
 
