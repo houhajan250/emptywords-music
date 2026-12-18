@@ -31,12 +31,21 @@
   var dockCover = document.getElementById("dockCover");
   var dockTitle = document.getElementById("dockTitle");
   var dockGenre = document.getElementById("dockGenre");
-  var dockTakes = document.getElementById("dockTakes");
 
   function takeLabel(song, groupPrimarySlug) {
     if (song.slug === groupPrimarySlug) return "Main take";
     var m = song.slug.match(/-(\d+)$/);
     return m ? ("Take " + m[1]) : "Alt take";
+  }
+
+  function setLyrics(el, song) {
+    if (song.lyrics) {
+      el.className = "song-lyrics";
+      el.textContent = song.lyrics;
+    } else {
+      el.className = "song-lyrics is-empty";
+      el.textContent = "Instrumental track, no words.";
+    }
   }
 
   function groupFor(song) {
@@ -62,24 +71,14 @@
     dockAudio.src = song.audio;
     dockAudio.play().catch(function () {});
 
-    var group = groupFor(song);
-    if (group && group.length > 1) {
-      dockTakes.hidden = false;
-      dockTakes.innerHTML = "";
-      group.forEach(function (gSlug) {
-        var gSong = songsBySlug[gSlug];
-        var btn = document.createElement("button");
-        btn.className = "take-btn" + (gSlug === slug ? " is-current" : "");
-        btn.textContent = takeLabel(gSong, group[0]);
-        btn.addEventListener("click", function () { playSong(gSlug); });
-        dockTakes.appendChild(btn);
-      });
-    } else {
-      dockTakes.hidden = true;
-      dockTakes.innerHTML = "";
-    }
-
     updatePlayingHighlight();
+    updateTakeButtons();
+  }
+
+  function updateTakeButtons() {
+    document.querySelectorAll(".take-btn").forEach(function (btn) {
+      btn.classList.toggle("is-current", btn.dataset.slug === currentSlug);
+    });
   }
 
   function updatePlayingHighlight() {
@@ -145,14 +144,31 @@
     var panel = document.createElement("div");
     panel.className = "song-panel";
     var lyrics = document.createElement("div");
-    if (song.lyrics) {
-      lyrics.className = "song-lyrics";
-      lyrics.textContent = song.lyrics;
-    } else {
-      lyrics.className = "song-lyrics is-empty";
-      lyrics.textContent = "Instrumental track, no words.";
-    }
+    setLyrics(lyrics, song);
     panel.appendChild(lyrics);
+
+    var group = groupFor(song);
+    if (group && group.length > 1) {
+      var actions = document.createElement("div");
+      actions.className = "song-actions";
+      var label = document.createElement("span");
+      label.className = "take-label";
+      label.textContent = "Alternate takes:";
+      actions.appendChild(label);
+      group.forEach(function (gSlug) {
+        var gSong = songsBySlug[gSlug];
+        var btn = document.createElement("button");
+        btn.className = "take-btn" + (gSlug === song.slug ? " is-current" : "");
+        btn.dataset.slug = gSlug;
+        btn.textContent = takeLabel(gSong, group[0]);
+        btn.addEventListener("click", function () {
+          setLyrics(lyrics, gSong);
+          playSong(gSlug);
+        });
+        actions.appendChild(btn);
+      });
+      panel.appendChild(actions);
+    }
 
     main.addEventListener("click", function () {
       var expanding = !panel.classList.contains("is-open");

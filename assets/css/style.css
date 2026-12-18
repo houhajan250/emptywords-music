@@ -120,8 +120,9 @@ a { color: var(--amber); }
   padding-bottom: 12px;
 }
 .intro p {
-  color: #C7C3B6;
+  color: #F3EFE4;
   font-size: 1.02rem;
+  line-height: 1.75;
   max-width: 62ch;
 }
 .nowrap { white-space: nowrap; }
@@ -315,13 +316,6 @@ a { color: var(--amber); }
   accent-color: var(--amber);
 }
 
-.dock-takes {
-  flex: none;
-  display: flex;
-  gap: 6px;
-}
-.dock-takes[hidden] { display: none; }
-
 /* ---------------------------------------------------------
    Footer
 --------------------------------------------------------- */
@@ -348,5 +342,4 @@ a { color: var(--amber); }
   .dock { gap: 10px; padding: 8px 12px; flex-wrap: wrap; }
   .dock-meta { width: auto; }
   #dockAudio { width: 100%; order: 3; }
-  .dock-takes { order: 4; width: 100%; }
 }
