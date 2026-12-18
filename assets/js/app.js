@@ -8,6 +8,12 @@
     "Moody": "Moody",
     "instrumentální": "Instrumental"
   };
+  var CATEGORY_TAGLINE = {
+    "putování": "Stories told by things that shouldn't talk.",
+    "hravá": "Jokes, nonsense, nothing too serious.",
+    "Moody": "The sincere, quieter half.",
+    "instrumentální": "Concepts. No words, just a mood."
+  };
   var CATEGORY_ICON = {
     "putování": '<svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 18c3-4 4-10 7-12s6 2 7 6 4 4 4 8" stroke-dasharray="1 4.2" stroke-linecap="round"/></svg>',
     "hravá": '<svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3v6M12 15v6M3 12h6M15 12h6M6 6l4 4M18 18l-4-4M18 6l-4 4M6 18l4-4" stroke-linecap="round"/></svg>',
@@ -179,6 +185,13 @@
         "<h2>" + CATEGORY_LABEL[cat] + "</h2>" +
         '<span class="count">' + items.length + "</span>";
       section.appendChild(head);
+
+      if (CATEGORY_TAGLINE[cat]) {
+        var tagline = document.createElement("p");
+        tagline.className = "category-tagline";
+        tagline.textContent = CATEGORY_TAGLINE[cat];
+        section.appendChild(tagline);
+      }
 
       items.forEach(function (song) {
         section.appendChild(buildRow(song));

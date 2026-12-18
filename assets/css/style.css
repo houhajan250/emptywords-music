@@ -124,33 +124,6 @@ a { color: var(--amber); }
   font-size: 1.02rem;
   max-width: 62ch;
 }
-.intro-themes {
-  margin: 20px 0 0;
-  padding: 0;
-  max-width: 62ch;
-}
-.intro-theme {
-  display: flex;
-  gap: 18px;
-  padding: 9px 0;
-  border-top: 1px solid var(--line);
-}
-.intro-theme:first-child { border-top: none; }
-.intro-theme dt {
-  flex: none;
-  width: 150px;
-  margin: 0;
-  font-family: var(--serif);
-  font-weight: 600;
-  font-size: 0.95rem;
-  color: #F3EFE4;
-}
-.intro-theme dd {
-  margin: 0;
-  font-size: 0.92rem;
-  color: #C7C3B6;
-}
-
 /* ---------------------------------------------------------
    Section / category groups
 --------------------------------------------------------- */
@@ -165,7 +138,7 @@ a { color: var(--amber); }
   display: flex;
   align-items: baseline;
   gap: 14px;
-  margin-bottom: 18px;
+  margin-bottom: 6px;
 }
 .category-head .mark {
   width: 20px;
@@ -184,6 +157,13 @@ a { color: var(--amber); }
 .category-head .count {
   font-size: 0.85rem;
   color: var(--muted-2);
+}
+.category-tagline {
+  margin: 0 0 18px;
+  padding-left: 34px;
+  font-size: 0.88rem;
+  color: var(--muted);
+  max-width: 48ch;
 }
 
 /* ---------------------------------------------------------
@@ -361,8 +341,7 @@ a { color: var(--amber); }
   .cat-nav { gap: 6px; }
   .cat-pill { padding: 6px 11px; font-size: 0.8rem; }
   .song-cover { width: 44px; height: 44px; }
-  .intro-theme { flex-direction: column; gap: 2px; }
-  .intro-theme dt { width: auto; }
+  .category-tagline { padding-left: 0; }
   .song-panel { padding-left: 0; }
   .song-lyrics { padding: 16px 18px; max-width: none; }
   .dock { gap: 10px; padding: 8px 12px; flex-wrap: wrap; }
