@@ -179,17 +179,31 @@ a { color: var(--amber); }
 .song-row-main {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
   width: 100%;
   padding: 12px 0;
+}
+.song-row-toggle {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex: 1;
+  min-width: 0;
   background: none;
   border: none;
   cursor: pointer;
   text-align: left;
   color: inherit;
   font-family: inherit;
+  padding: 0;
 }
-.song-row-main:focus-visible { outline: 2px solid var(--amber); outline-offset: -2px; }
+.song-row-toggle:focus-visible { outline: 2px solid var(--amber); outline-offset: -2px; }
+
+.song-row-takes {
+  flex: none;
+  display: flex;
+  gap: 6px;
+}
 
 .song-cover {
   width: 52px;
@@ -254,25 +268,17 @@ a { color: var(--amber); }
   padding: 0;
 }
 
-.song-actions {
-  margin-top: 14px;
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  align-items: center;
-}
 .take-btn {
   background: transparent;
   border: 1px solid var(--line);
   color: var(--muted);
-  font-size: 0.82rem;
-  padding: 5px 12px;
+  font-size: 0.74rem;
+  padding: 4px 10px;
   border-radius: 100px;
   cursor: pointer;
 }
 .take-btn:hover { color: #E7E5DD; border-color: var(--muted-2); }
 .take-btn.is-current { border-color: var(--amber); color: var(--amber); }
-.take-label { font-size: 0.8rem; color: var(--muted-2); }
 
 /* ---------------------------------------------------------
    Now-playing dock
@@ -336,6 +342,8 @@ a { color: var(--amber); }
   .cat-nav { gap: 6px; }
   .cat-pill { padding: 6px 11px; font-size: 0.8rem; }
   .song-cover { width: 44px; height: 44px; }
+  .song-row-main { flex-wrap: wrap; }
+  .song-row-takes { width: 100%; padding-left: 60px; }
   .category-tagline { padding-left: 0; }
   .song-panel { padding-left: 0; }
   .song-lyrics { padding: 16px 18px; max-width: none; }

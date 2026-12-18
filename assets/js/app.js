@@ -32,10 +32,8 @@
   var dockTitle = document.getElementById("dockTitle");
   var dockGenre = document.getElementById("dockGenre");
 
-  function takeLabel(song, groupPrimarySlug) {
-    if (song.slug === groupPrimarySlug) return "Main take";
-    var m = song.slug.match(/-(\d+)$/);
-    return m ? ("Take " + m[1]) : "Alt take";
+  function takeLabel(index) {
+    return index === 0 ? "Main" : "Alt " + index;
   }
 
   function setLyrics(el, song) {
@@ -112,9 +110,12 @@
     row.className = "song-row";
     row.dataset.slug = song.slug;
 
-    var main = document.createElement("button");
+    var main = document.createElement("div");
     main.className = "song-row-main";
-    main.setAttribute("aria-expanded", "false");
+
+    var toggle = document.createElement("button");
+    toggle.className = "song-row-toggle";
+    toggle.setAttribute("aria-expanded", "false");
 
     var cover = document.createElement("img");
     cover.className = "song-cover";
@@ -137,9 +138,9 @@
     duration.className = "song-duration";
     duration.textContent = song.duration || "";
 
-    main.appendChild(cover);
-    main.appendChild(info);
-    main.appendChild(duration);
+    toggle.appendChild(cover);
+    toggle.appendChild(info);
+    toggle.appendChild(duration);
 
     var panel = document.createElement("div");
     panel.className = "song-panel";
@@ -147,34 +148,32 @@
     setLyrics(lyrics, song);
     panel.appendChild(lyrics);
 
+    toggle.addEventListener("click", function () {
+      var expanding = !panel.classList.contains("is-open");
+      toggleRow(song, panel);
+      toggle.setAttribute("aria-expanded", expanding ? "true" : "false");
+    });
+
+    main.appendChild(toggle);
+
     var group = groupFor(song);
     if (group && group.length > 1) {
-      var actions = document.createElement("div");
-      actions.className = "song-actions";
-      var label = document.createElement("span");
-      label.className = "take-label";
-      label.textContent = "Alternate takes:";
-      actions.appendChild(label);
-      group.forEach(function (gSlug) {
+      var takes = document.createElement("div");
+      takes.className = "song-row-takes";
+      group.forEach(function (gSlug, idx) {
         var gSong = songsBySlug[gSlug];
         var btn = document.createElement("button");
         btn.className = "take-btn" + (gSlug === song.slug ? " is-current" : "");
         btn.dataset.slug = gSlug;
-        btn.textContent = takeLabel(gSong, group[0]);
+        btn.textContent = takeLabel(idx);
         btn.addEventListener("click", function () {
           setLyrics(lyrics, gSong);
           playSong(gSlug);
         });
-        actions.appendChild(btn);
+        takes.appendChild(btn);
       });
-      panel.appendChild(actions);
+      main.appendChild(takes);
     }
-
-    main.addEventListener("click", function () {
-      var expanding = !panel.classList.contains("is-open");
-      toggleRow(song, panel);
-      main.setAttribute("aria-expanded", expanding ? "true" : "false");
-    });
 
     row.appendChild(main);
     row.appendChild(panel);
