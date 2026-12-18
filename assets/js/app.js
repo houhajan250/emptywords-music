@@ -3,7 +3,7 @@
 
   var CATEGORY_ORDER = ["putování", "hravá", "Moody", "instrumentální"];
   var CATEGORY_LABEL = {
-    "putování": "Wanderings",
+    "putování": "Borrowed Voices",
     "hravá": "Playful",
     "Moody": "Moody",
     "instrumentální": "Instrumental"
