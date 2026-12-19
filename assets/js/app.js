@@ -25,6 +25,7 @@
   var activeCategory = "all";
   var currentSlug = null;
   var currentPanel = null;
+  var playOrder = [];
 
   var dock = document.getElementById("dock");
   var dockAudio = document.getElementById("dockAudio");
@@ -71,6 +72,26 @@
 
     updatePlayingHighlight();
     updateTakeButtons();
+  }
+
+  function primarySlugOf(slug) {
+    var song = songsBySlug[slug];
+    if (!song) return slug;
+    return song.alternateOf || slug;
+  }
+
+  function buildPlayOrder() {
+    playOrder = Array.prototype.map.call(
+      document.querySelectorAll(".song-row"),
+      function (row) { return row.dataset.slug; }
+    );
+  }
+
+  function playNext() {
+    if (!playOrder.length) return;
+    var idx = playOrder.indexOf(primarySlugOf(currentSlug));
+    var nextIdx = idx === -1 ? 0 : (idx + 1) % playOrder.length;
+    playSong(playOrder[nextIdx]);
   }
 
   function updateTakeButtons() {
@@ -214,6 +235,8 @@
 
       container.appendChild(section);
     });
+
+    buildPlayOrder();
   }
 
   function wireNav(songs) {
@@ -230,6 +253,8 @@
       updatePlayingHighlight();
     });
   }
+
+  dockAudio.addEventListener("ended", playNext);
 
   fetch("data/songs.json", { cache: "no-store" })
     .then(function (r) { return r.json(); })
