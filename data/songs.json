@@ -274,5 +274,35 @@
     "audio": "audio/two-hundred-and-forty-seven.mp3",
     "cover": "covers/two-hundred-and-forty-seven.png",
     "lyrics": "[Intro]\n(instrumental, calm build)\n\n[Verse 1]\nStill got flip-flops parked under my desk from June,\nCoffee's already cold, I haven't touched it since noon.\nSomeone asks how the trip was, I open my mouth to speak,\nBut my eyes are already scrolling, and I can't find the words I need.\n\n[Chorus]\nTwo hundred and forty-seven, lined up like an army at dawn,\nI was gone six days and the whole world apparently carried on.\nSend. Delete. Forward. Repeat.\nTwo hundred and forty-seven, and I'm still wearing sand on my feet.\n\n[Verse 2]\nMy out-of-office turns itself off at nine sharp,\nNo mercy, no grace period, straight back into the dark.\nThree people cc'd me on something I don't understand,\nAnd somewhere in there is one email that actually needs my hand.\n\n[Chorus]\nTwo hundred and forty-seven, stacking up like debt I didn't make,\nI was gone six days and it feels like it's taken a week to wake.\nSend. Delete. Forward. Repeat.\nTwo hundred and forty-seven, and the ocean's already a memory I can't keep.\n\n[Bridge]\nSomewhere there's a version of me still lying in the sun,\nNot answering to anyone, not reading a single one.\nI close my eyes for just a second, hear the waves instead of the fan,\nThen open them back up, and get back to it like a soldier can.\n\n[Chorus]\nTwo hundred and forty-seven, and I finally hit the floor,\nInbox zero for a second - I won't get that lucky anymore.\nSend. Delete. Forward. Done.\nTwo hundred and forty-seven, and somehow, some small part of me had fun.\n\n[Outro]\n(soft hum fading, laptop closes, quiet)"
+  },
+  {
+    "slug": "cinematic-rise",
+    "title": "Cinematic Rise",
+    "category": "instrumentální",
+    "genre": "Alternative Pop-Rock",
+    "duration": "3:28",
+    "cover": "covers/cinematic-rise.png",
+    "audio": "audio/cinematic-rise.mp3",
+    "lyrics": null
+  },
+  {
+    "slug": "rising-current",
+    "title": "Rising Current",
+    "category": "instrumentální",
+    "genre": "Alternative Pop-Rock",
+    "duration": "3:19",
+    "cover": "covers/rising-current.png",
+    "audio": "audio/rising-current.mp3",
+    "lyrics": null
+  },
+  {
+    "slug": "quiet-momentum",
+    "title": "Quiet Momentum",
+    "category": "instrumentální",
+    "genre": "Alternative Pop-Rock",
+    "duration": "3:00",
+    "cover": "covers/quiet-momentum.png",
+    "audio": "audio/quiet-momentum.mp3",
+    "lyrics": null
   }
 ]
