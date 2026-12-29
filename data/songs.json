@@ -304,5 +304,15 @@
     "cover": "covers/quiet-momentum.png",
     "audio": "audio/quiet-momentum.mp3",
     "lyrics": null
+  },
+  {
+    "slug": "climbing-the-ascent",
+    "title": "Climbing the Ascent",
+    "category": "instrumentální",
+    "genre": "Melodic Rock / Metal",
+    "duration": "4:29",
+    "audio": "audio/climbing-the-ascent.mp3",
+    "cover": "covers/climbing-the-ascent.png",
+    "lyrics": null
   }
 ]
