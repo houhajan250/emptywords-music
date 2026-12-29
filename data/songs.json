@@ -314,5 +314,15 @@
     "audio": "audio/climbing-the-ascent.mp3",
     "cover": "covers/climbing-the-ascent.png",
     "lyrics": null
+  },
+  {
+    "slug": "felt-piano-and-swelling",
+    "title": "Felt Piano and Swelling",
+    "category": "instrumentální",
+    "genre": "Ambient Neoclassical",
+    "duration": "3:28",
+    "audio": "audio/felt-piano-and-swelling.mp3",
+    "cover": "covers/felt-piano-and-swelling.png",
+    "lyrics": null
   }
 ]
