@@ -374,5 +374,15 @@
     "audio": "audio/quietly-victorious.mp3",
     "cover": "covers/quietly-victorious.png",
     "lyrics": null
+  },
+  {
+    "slug": "roots-and-rise",
+    "title": "Roots and Rise",
+    "category": "instrumentální",
+    "genre": "Folk-Rock",
+    "duration": "3:34",
+    "audio": "audio/roots-and-rise.mp3",
+    "cover": "covers/roots-and-rise.png",
+    "lyrics": null
   }
 ]
