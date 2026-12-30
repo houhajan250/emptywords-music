@@ -394,5 +394,15 @@
     "audio": "audio/still-becoming.mp3",
     "cover": "covers/still-becoming.png",
     "lyrics": null
+  },
+  {
+    "slug": "the-light-we-carry",
+    "title": "The Light We Carry",
+    "category": "instrumentální",
+    "genre": "Melodic Rock / Post-Rock",
+    "duration": "3:15",
+    "audio": "audio/the-light-we-carry.mp3",
+    "cover": "covers/the-light-we-carry.png",
+    "lyrics": null
   }
 ]
