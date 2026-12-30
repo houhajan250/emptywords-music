@@ -9,9 +9,9 @@
     "instrumentální": "Instrumental"
   };
   var CATEGORY_TAGLINE = {
-    "putování": "Stories told by things that shouldn't talk.",
+    "putování": "Narrated by whatever wasn't supposed to have a voice.",
     "hravá": "Jokes, nonsense, nothing too serious.",
-    "Moody": "The sincere, quieter half.",
+    "Moody": "The sincere half — quiet or not.",
     "instrumentální": "Concepts. No words, just a mood."
   };
   var CATEGORY_ICON = {
